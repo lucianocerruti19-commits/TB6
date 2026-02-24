@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Cliente</title></head>
+<body>
+
+<h1>Menú</h1>
+
+<input id="mesa" type="number" placeholder="Número de mesa">
+<button onclick="enviar()">Crear pedido</button>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+window.enviar = async function() {
+  const mesa = document.getElementById("mesa").value;
+  if (!mesa) return alert("Ingresá mesa");
+
+  await addDoc(collection(db, "pedidos"), {
+    mesa,
+    items: [],
+    estado: "pendiente",
+    createdAt: serverTimestamp()
+  });
+
+  alert("Pedido creado");
+};
+</script>
+
+</body>
+</html>

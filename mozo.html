@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Mozo</title></head>
+<body>
+
+<h1>Mesas activas</h1>
+<div id="mesas"></div>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { onSnapshot, collection } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+onSnapshot(collection(db, "pedidos"), snap => {
+  const div = document.getElementById("mesas");
+  div.innerHTML = "";
+
+  snap.forEach(d => {
+    const p = d.data();
+    const total = (p.items || []).reduce((a,b)=>a+b.precio,0);
+
+    div.innerHTML += `
+      <div class="card">
+        Mesa: ${p.mesa}
+        <div>Estado: ${p.estado}</div>
+        <div>Total: $${total}</div>
+      </div>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>
